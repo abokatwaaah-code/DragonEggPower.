@@ -21,7 +21,7 @@ jobs:
 
       - name: Extract project
         run: |
-          ZIP=$(find . -maxdepth 1 -name '*.zip' | head -n 1)
+          ZIP=$(find . -type f -iname '*.zip' | head -n 1)
           unzip "$ZIP" -d project
           BUILD=$(find project -name build.gradle | head -n 1)
           echo "PROJECT_DIR=$(dirname "$BUILD")" >> $GITHUB_ENV
